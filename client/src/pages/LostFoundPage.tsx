@@ -97,10 +97,10 @@ export default function LostFoundPage() {
             <button
               key={t}
               onClick={() => setFilterType(t)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
                 filterType === t
-                  ? 'bg-blue-700 text-white shadow-sm shadow-blue-700/20'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  ? 'bg-[#234b5a] text-[#fcfaf6] ring-1 ring-inset ring-[#234b5a]/25 shadow-sm shadow-bronze-700/20'
+                  : 'border border-[#ded0bb] bg-[#fffdf9] text-[#564a3e] hover:bg-[#ebe1d2]/65'
               }`}
             >
               {t === 'ALL' ? 'All Items' : t === 'LOST' ? 'Lost' : 'Found'}
@@ -108,13 +108,13 @@ export default function LostFoundPage() {
           ))}
         </div>
         <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#938574]" />
           <input
             type="text"
             placeholder="Search items or location…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/15"
+            className="w-full rounded-xl border border-[#ded0bb] bg-[#fffdf9] py-2 pl-9 pr-3 text-xs focus:border-[#234b5a] focus:outline-none focus:ring-2 focus:ring-[#234b5a]/14"
           />
         </div>
       </div>
@@ -138,19 +138,19 @@ export default function LostFoundPage() {
                     <Badge tone={statusTone(item.itemType)}>{item.itemType}</Badge>
                     <Badge tone={item.status === 'CLAIMED' ? 'emerald' : 'slate'}>{item.status}</Badge>
                   </div>
-                  <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
-                  <p className="text-xs leading-relaxed text-slate-600">{item.description}</p>
-                  <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                    <MapPin className="h-3.5 w-3.5 text-slate-400" /> {item.location}
+                  <h3 className="text-sm font-semibold text-[#1f1b16]">{item.title}</h3>
+                  <p className="text-xs leading-relaxed text-[#564a3e]">{item.description}</p>
+                  <p className="flex items-center gap-1.5 text-[11px] text-[#706253]">
+                    <MapPin className="h-3.5 w-3.5 text-[#938574]" /> {item.location}
                   </p>
                 </div>
 
-                <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
-                  <div className="flex items-center justify-between text-[11px] text-slate-400">
+                <div className="mt-4 space-y-2 border-t border-[#efe9df] pt-3">
+                  <div className="flex items-center justify-between text-[11px] text-[#938574]">
                     <span>{item.reporterName}</span>
                     <span>{relativeTime(item.createdAt)}</span>
                   </div>
-                  <p className="text-[11px] font-medium text-blue-700">{item.contactInfo}</p>
+                  <p className="text-[11px] font-medium text-[#234b5a]">{item.contactInfo}</p>
                   {canUpdate && item.status === 'OPEN' && (
                     <Button size="sm" variant="outline" className="w-full" onClick={() => markClaimed(item)}>
                       <CheckCircle2 className="h-3.5 w-3.5" /> Mark as Claimed

@@ -124,10 +124,10 @@ export default function ComplaintsPage() {
           <button
             key={status}
             onClick={() => setFilterStatus(status)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
               filterStatus === status
-                ? 'bg-blue-700 text-white shadow-sm shadow-blue-700/20'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'bg-[#234b5a] text-[#fcfaf6] ring-1 ring-inset ring-[#234b5a]/25 shadow-sm shadow-bronze-700/20'
+                : 'border border-[#ded0bb] bg-[#fffdf9] text-[#564a3e] hover:bg-[#ebe1d2]/65'
             }`}
           >
             {status === 'ALL' ? `All (${complaints.length})` : labelize(status)}
@@ -148,18 +148,18 @@ export default function ComplaintsPage() {
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-semibold text-slate-900">{c.title}</h3>
+                    <h3 className="text-sm font-semibold text-[#1f1b16]">{c.title}</h3>
                     <Badge tone={statusTone(c.status)}>{labelize(c.status)}</Badge>
                     <Badge tone={statusTone(c.priority)}>{labelize(c.priority)}</Badge>
                     <Badge tone="slate">{labelize(c.category)}</Badge>
                   </div>
-                  <p className="text-xs leading-relaxed text-slate-600">{c.description}</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs leading-relaxed text-[#564a3e]">{c.description}</p>
+                  <p className="text-[11px] text-[#938574]">
                     Room {c.roomNumber} · {c.studentName} ({c.rollNumber}) · {relativeTime(c.createdAt)}
                     {c.assignedToName ? ` · Assigned to ${c.assignedToName}` : ''}
                   </p>
                   {c.resolutionNote && (
-                    <div className="mt-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2 text-xs text-emerald-900">
+                    <div className="mt-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
                       <span className="font-semibold">Resolution note:</span> {c.resolutionNote}
                     </div>
                   )}

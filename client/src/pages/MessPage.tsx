@@ -136,21 +136,21 @@ export default function MessPage() {
       {announcements.length > 0 && (
         <div className="grid gap-3 md:grid-cols-2">
           {announcements.map((a) => (
-            <Card key={a.id} className="flex items-start gap-3 border-blue-100 bg-blue-50/40 p-4">
-              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+            <Card key={a.id} className="flex items-start gap-3 border-[#e1d7c8] bg-[#ebe1d2]/60/40 p-4">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream-200 text-[#234b5a]">
                 <Megaphone className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-slate-900">{a.title}</p>
-                  <span className="text-[10px] text-slate-400">{relativeTime(a.createdAt)}</span>
+                  <p className="text-xs font-semibold text-[#1f1b16]">{a.title}</p>
+                  <span className="text-[10px] text-[#938574]">{relativeTime(a.createdAt)}</span>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{a.message}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#564a3e]">{a.message}</p>
               </div>
               {canManage && (
                 <button
                   onClick={() => deleteAnnouncement(a.id)}
-                  className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                  className="text-[#938574] hover:text-rose-700 cursor-pointer"
                   aria-label="Delete announcement"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -168,11 +168,11 @@ export default function MessPage() {
           return (
             <Card
               key={menu.id}
-              className={`p-5 ${isToday ? 'ring-2 ring-blue-500/30 border-blue-200' : ''}`}
+              className={`p-5 ${isToday ? 'ring-2 ring-[#234b5a]/28 border-[#ded0bb]' : ''}`}
             >
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="flex items-center justify-between border-b border-[#efe9df] pb-3">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-semibold text-slate-900">{menu.dayOfWeek}</h3>
+                  <h3 className="text-sm font-semibold text-[#1f1b16]">{menu.dayOfWeek}</h3>
                   {isToday && <Badge tone="indigo">Today</Badge>}
                 </div>
                 {canManage && (
@@ -183,20 +183,20 @@ export default function MessPage() {
               </div>
               <dl className="mt-3 space-y-2.5 text-xs">
                 <div className="grid grid-cols-4 gap-2">
-                  <dt className="font-medium text-slate-400">Breakfast</dt>
-                  <dd className="col-span-3 text-slate-700">{menu.breakfast}</dd>
+                  <dt className="font-medium text-[#938574]">Breakfast</dt>
+                  <dd className="col-span-3 text-[#42382f]">{menu.breakfast}</dd>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
-                  <dt className="font-medium text-slate-400">Lunch</dt>
-                  <dd className="col-span-3 text-slate-700">{menu.lunch}</dd>
+                  <dt className="font-medium text-[#938574]">Lunch</dt>
+                  <dd className="col-span-3 text-[#42382f]">{menu.lunch}</dd>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
-                  <dt className="font-medium text-slate-400">Snacks</dt>
-                  <dd className="col-span-3 text-slate-700">{menu.snacks}</dd>
+                  <dt className="font-medium text-[#938574]">Snacks</dt>
+                  <dd className="col-span-3 text-[#42382f]">{menu.snacks}</dd>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
-                  <dt className="font-medium text-slate-400">Dinner</dt>
-                  <dd className="col-span-3 text-slate-700">{menu.dinner}</dd>
+                  <dt className="font-medium text-[#938574]">Dinner</dt>
+                  <dd className="col-span-3 text-[#42382f]">{menu.dinner}</dd>
                 </div>
               </dl>
             </Card>
@@ -208,8 +208,8 @@ export default function MessPage() {
       <div className="grid gap-5 lg:grid-cols-12">
         {user?.role === 'STUDENT' && (
           <Card className="p-6 lg:col-span-5">
-            <h2 className="text-sm font-semibold text-slate-900">Rate a Meal</h2>
-            <p className="mt-0.5 text-xs text-slate-500">Help our mess team keep food fresh and tasty.</p>
+            <h2 className="text-sm font-semibold text-[#1f1b16]">Rate a Meal</h2>
+            <p className="mt-0.5 text-xs text-[#706253]">Help our mess team keep food fresh and tasty.</p>
             <form onSubmit={submitFeedback} className="mt-4 space-y-4">
               <Select
                 label="Meal"
@@ -222,17 +222,17 @@ export default function MessPage() {
                 <option value="DINNER">Dinner</option>
               </Select>
               <div>
-                <span className="mb-1.5 block text-xs font-medium text-slate-700">Rating</span>
+                <span className="mb-1.5 block text-xs font-medium text-[#42382f]">Rating</span>
                 <div className="flex gap-1.5">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => setRating(star)}
-                      className={`rounded-lg border p-2 transition cursor-pointer ${
+                      className={`rounded-lg border p-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
                         star <= rating
-                          ? 'border-amber-300 bg-amber-50 text-amber-500'
-                          : 'border-slate-200 text-slate-300 hover:text-slate-400'
+                          ? 'border-[#e7a855]/70 bg-[#e7a855]/15 text-[#234b5a]'
+                          : 'border-[#e1d7c8] text-espresso-300 hover:text-[#938574]'
                       }`}
                     >
                       <Star className={`h-4 w-4 ${star <= rating ? 'fill-amber-400' : ''}`} />
@@ -255,30 +255,30 @@ export default function MessPage() {
         <Card className={`p-6 ${user?.role === 'STUDENT' ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-[#1f1b16]">
                 {user?.role === 'STUDENT' ? 'Your Recent Feedback' : 'Student Feedback Inbox'}
               </h2>
-              <p className="text-xs text-slate-500">Hostel average rating: {avgRating} / 5</p>
+              <p className="text-xs text-[#706253]">Hostel average rating: {avgRating} / 5</p>
             </div>
             <Badge tone="amber">
-              <Star className="h-3 w-3 fill-amber-500 text-amber-500" /> {avgRating}
+              <Star className="h-3 w-3 fill-amber-500 text-[#234b5a]" /> {avgRating}
             </Badge>
           </div>
           <div className="mt-4 space-y-2.5">
             {feedback.map((fb) => (
-              <div key={fb.id} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3.5">
+              <div key={fb.id} className="rounded-xl border border-[#efe9df] bg-[#f5efe6]/80 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-900">
-                    {fb.studentName} <span className="font-normal text-slate-400">({fb.rollNumber})</span>
+                  <span className="text-xs font-semibold text-[#1f1b16]">
+                    {fb.studentName} <span className="font-normal text-[#938574]">({fb.rollNumber})</span>
                   </span>
                   <div className="flex items-center gap-2">
                     <Badge tone={fb.rating >= 4 ? 'emerald' : fb.rating === 3 ? 'amber' : 'rose'}>
                       {fb.rating}/5 · {labelize(fb.mealType)}
                     </Badge>
-                    <span className="text-[10px] text-slate-400">{relativeTime(fb.createdAt)}</span>
+                    <span className="text-[10px] text-[#938574]">{relativeTime(fb.createdAt)}</span>
                   </div>
                 </div>
-                <p className="mt-1.5 text-xs text-slate-600">{fb.comment}</p>
+                <p className="mt-1.5 text-xs text-[#564a3e]">{fb.comment}</p>
               </div>
             ))}
           </div>

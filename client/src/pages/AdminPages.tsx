@@ -97,23 +97,23 @@ export function RoomsPage() {
           <Card key={room.id} className="flex flex-col justify-between p-4">
             <div>
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-                  <BedDouble className="h-4 w-4 text-blue-600" /> {room.roomNumber}
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f1b16]">
+                  <BedDouble className="h-4 w-4 text-[#234b5a]" /> {room.roomNumber}
                 </span>
                 <Badge tone={statusTone(room.status)}>{labelize(room.status)}</Badge>
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-[#706253]">
                 Floor {room.floor} · {labelize(room.roomType)} · {room.occupancyCount ?? 0}/{room.capacity} beds
               </p>
               <div className="mt-3 space-y-1">
                 {room.occupants && room.occupants.length > 0 ? (
                   room.occupants.map((o) => (
-                    <p key={o.id} className="rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] text-slate-700">
-                      {o.fullName} <span className="text-slate-400">({o.rollNumber})</span>
+                    <p key={o.id} className="rounded-lg bg-[#ebe1d2]/60 px-2.5 py-1 text-[11px] text-[#42382f]">
+                      {o.fullName} <span className="text-[#938574]">({o.rollNumber})</span>
                     </p>
                   ))
                 ) : (
-                  <p className="text-[11px] text-slate-400">Vacant</p>
+                  <p className="text-[11px] text-[#938574]">Vacant</p>
                 )}
               </div>
             </div>
@@ -127,12 +127,12 @@ export function RoomsPage() {
       </div>
 
       <Card className="overflow-hidden">
-        <div className="border-b border-slate-100 px-6 py-4">
-          <h2 className="text-sm font-semibold text-slate-900">Resident Directory ({students.length})</h2>
+        <div className="border-b border-[#efe9df] px-6 py-4">
+          <h2 className="text-sm font-semibold text-[#1f1b16]">Resident Directory ({students.length})</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 text-slate-500">
+            <thead className="bg-[#f5efe6]/90 text-[#706253]">
               <tr>
                 <th className="px-6 py-3 font-medium">Student</th>
                 <th className="px-4 py-3 font-medium">Roll Number</th>
@@ -141,14 +141,14 @@ export function RoomsPage() {
                 <th className="px-6 py-3 font-medium">Contact</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#efe9df]">
               {students.map((s) => (
                 <tr key={s.id}>
-                  <td className="px-6 py-3.5 font-semibold text-slate-900">{s.fullName}</td>
-                  <td className="px-4 py-3.5 font-mono text-slate-600">{s.rollNumber}</td>
+                  <td className="px-6 py-3.5 font-semibold text-[#1f1b16]">{s.fullName}</td>
+                  <td className="px-4 py-3.5 font-mono text-[#564a3e]">{s.rollNumber}</td>
                   <td className="px-4 py-3.5"><Badge tone="indigo">{s.roomNumber ?? 'Unassigned'}</Badge></td>
-                  <td className="px-4 py-3.5 text-slate-600">{s.department ?? '—'}</td>
-                  <td className="px-6 py-3.5 text-slate-500">{s.phone}</td>
+                  <td className="px-4 py-3.5 text-[#564a3e]">{s.department ?? '—'}</td>
+                  <td className="px-6 py-3.5 text-[#706253]">{s.phone}</td>
                 </tr>
               ))}
             </tbody>
@@ -260,7 +260,7 @@ export function UsersPage() {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 text-slate-500">
+            <thead className="bg-[#f5efe6]/90 text-[#706253]">
               <tr>
                 <th className="px-6 py-3 font-medium">Name</th>
                 <th className="px-4 py-3 font-medium">ID / Roll #</th>
@@ -269,19 +269,19 @@ export function UsersPage() {
                 <th className="px-6 py-3 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#efe9df]">
               {users.map((u) => (
                 <tr key={u.id}>
                   <td className="px-6 py-3.5">
-                    <p className="font-semibold text-slate-900">{u.fullName}</p>
-                    <p className="text-[11px] text-slate-400">{u.email}</p>
+                    <p className="font-semibold text-[#1f1b16]">{u.fullName}</p>
+                    <p className="text-[11px] text-[#938574]">{u.email}</p>
                   </td>
-                  <td className="px-4 py-3.5 font-mono text-slate-600">{u.rollNumber}</td>
+                  <td className="px-4 py-3.5 font-mono text-[#564a3e]">{u.rollNumber}</td>
                   <td className="px-4 py-3.5">
                     <select
                       value={u.role}
                       onChange={(e) => void changeRole(u.id, e.target.value as UserRole)}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                      className="rounded-lg border border-[#ded0bb] bg-[#fffdf9] px-2.5 py-1 text-xs font-medium text-[#42382f]"
                     >
                       {Object.entries(ROLE_LABELS).map(([k, label]) => (
                         <option key={k} value={k}>{label}</option>
@@ -347,7 +347,7 @@ export function AuditLogsPage() {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 text-slate-500">
+            <thead className="bg-[#f5efe6]/90 text-[#706253]">
               <tr>
                 <th className="px-6 py-3 font-medium">Time</th>
                 <th className="px-4 py-3 font-medium">Actor</th>
@@ -355,16 +355,16 @@ export function AuditLogsPage() {
                 <th className="px-6 py-3 font-medium">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#efe9df]">
               {logs.map((log) => (
                 <tr key={log.id}>
-                  <td className="px-6 py-3.5 whitespace-nowrap text-slate-400">{formatDateTime(log.createdAt)}</td>
+                  <td className="px-6 py-3.5 whitespace-nowrap text-[#938574]">{formatDateTime(log.createdAt)}</td>
                   <td className="px-4 py-3.5">
-                    <p className="font-semibold text-slate-900">{log.actorName}</p>
-                    <p className="text-[11px] text-slate-400">{labelize(log.actorRole)}</p>
+                    <p className="font-semibold text-[#1f1b16]">{log.actorName}</p>
+                    <p className="text-[11px] text-[#938574]">{labelize(log.actorRole)}</p>
                   </td>
                   <td className="px-4 py-3.5"><Badge tone="slate">{labelize(log.action)}</Badge></td>
-                  <td className="px-6 py-3.5 text-slate-600">{log.details}</td>
+                  <td className="px-6 py-3.5 text-[#564a3e]">{log.details}</td>
                 </tr>
               ))}
             </tbody>

@@ -129,50 +129,50 @@ export default function AttendancePage() {
       <div className={`grid gap-4 sm:grid-cols-2 ${isStaff ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
         {isStaff && (
           <Card interactive className="p-5">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+            <div className="flex items-center justify-between text-xs font-medium text-[#706253]">
               <span>Inside Hostel</span>
-              <UserCheck className="h-4 w-4 text-emerald-600" />
+              <UserCheck className="h-4 w-4 text-emerald-700" />
             </div>
-            <p className="mt-2 text-2xl font-semibold text-emerald-700">{data.stats.insideCount}</p>
-            <p className="mt-1 text-xs text-slate-500">{data.stats.outsideCount} currently outside</p>
+            <p className="mt-2 text-2xl font-semibold text-emerald-800">{data.stats.insideCount}</p>
+            <p className="mt-1 text-xs text-[#706253]">{data.stats.outsideCount} currently outside</p>
           </Card>
         )}
         <Card interactive className="p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="flex items-center justify-between text-xs font-medium text-[#706253]">
             <span>Entries Today</span>
-            <LogIn className="h-4 w-4 text-blue-700" />
+            <LogIn className="h-4 w-4 text-[#234b5a]" />
           </div>
-          <p className="mt-2 text-2xl font-semibold text-blue-950">{data.stats.todayEntries}</p>
-          <p className="mt-1 text-xs text-slate-500">Face-verified check-ins</p>
+          <p className="mt-2 text-2xl font-semibold text-[#1f1b16]">{data.stats.todayEntries}</p>
+          <p className="mt-1 text-xs text-[#706253]">Face-verified check-ins</p>
         </Card>
         <Card interactive className="p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="flex items-center justify-between text-xs font-medium text-[#706253]">
             <span>Exits Today</span>
-            <LogOut className="h-4 w-4 text-blue-600" />
+            <LogOut className="h-4 w-4 text-[#234b5a]" />
           </div>
-          <p className="mt-2 text-2xl font-semibold text-blue-950">{data.stats.todayExits}</p>
-          <p className="mt-1 text-xs text-slate-500">Face-verified check-outs</p>
+          <p className="mt-2 text-2xl font-semibold text-[#1f1b16]">{data.stats.todayExits}</p>
+          <p className="mt-1 text-xs text-[#706253]">Face-verified check-outs</p>
         </Card>
         <Card interactive className="p-5">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="flex items-center justify-between text-xs font-medium text-[#706253]">
             <span>Blocked Attempts</span>
-            <ShieldAlert className="h-4 w-4 text-rose-600" />
+            <ShieldAlert className="h-4 w-4 text-rose-700" />
           </div>
-          <p className="mt-2 text-2xl font-semibold text-rose-700">{data.stats.blockedCount}</p>
-          <p className="mt-1 text-xs text-slate-500">Unrecognized face entries denied</p>
+          <p className="mt-2 text-2xl font-semibold text-rose-800">{data.stats.blockedCount}</p>
+          <p className="mt-1 text-xs text-[#706253]">Unrecognized face entries denied</p>
         </Card>
       </div>
 
       {/* Live Resident Presence Table */}
       <Card className="overflow-hidden">
-        <div className="border-b border-slate-100 px-6 py-4">
-          <h2 className="text-sm font-semibold text-blue-950">
+        <div className="border-b border-[#efe9df] px-6 py-4">
+          <h2 className="text-sm font-semibold text-[#1f1b16]">
             {isStaff ? 'Live Student Attendance Status' : 'Your Current Status'}
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-blue-50/50 text-slate-500">
+            <thead className="bg-[#f5efe6]/80 text-[#706253]">
               <tr>
                 <th className="px-6 py-3 font-medium">Student</th>
                 <th className="px-4 py-3 font-medium">Room</th>
@@ -182,33 +182,33 @@ export default function AttendancePage() {
                 <th className="px-6 py-3 text-right font-medium">Total (In / Out)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#efe9df]">
               {data.summary.map((row) => (
-                <tr key={row.studentId} className="hover:bg-blue-50/30">
+                <tr key={row.studentId} className="hover:bg-[#ebe1d2]/65 transition-colors duration-200">
                   <td className="px-6 py-3.5">
                     <div className="flex items-center gap-2.5">
                       {row.faceSnapshot ? (
-                        <img src={row.faceSnapshot} alt={row.fullName} className="h-8 w-8 rounded-full border border-blue-200 object-cover" />
+                        <img src={row.faceSnapshot} alt={row.fullName} className="h-8 w-8 rounded-full border border-[#ded0bb] object-cover" />
                       ) : (
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-[11px] font-bold text-blue-800">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-cream-200 text-[11px] font-bold text-[#234b5a]">
                           {row.fullName.slice(0, 2).toUpperCase()}
                         </div>
                       )}
                       <div>
-                        <p className="font-semibold text-slate-900">{row.fullName}</p>
-                        <p className="text-[11px] text-slate-400">{row.rollNumber}</p>
+                        <p className="font-semibold text-[#1f1b16]">{row.fullName}</p>
+                        <p className="text-[11px] text-[#938574]">{row.rollNumber}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3.5 text-slate-600">{row.roomNumber}</td>
+                  <td className="px-4 py-3.5 text-[#564a3e]">{row.roomNumber}</td>
                   <td className="px-4 py-3.5">
                     <Badge tone={row.presence === 'INSIDE' ? 'emerald' : row.presence === 'OUTSIDE' ? 'amber' : 'slate'}>
                       {row.presence === 'INSIDE' ? 'Inside Hostel' : row.presence === 'OUTSIDE' ? 'Outside' : 'No Scan Yet'}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3.5 text-slate-600">{row.lastEntryAt ? formatDateTime(row.lastEntryAt) : '—'}</td>
-                  <td className="px-4 py-3.5 text-slate-600">{row.lastExitAt ? formatDateTime(row.lastExitAt) : '—'}</td>
-                  <td className="px-6 py-3.5 text-right font-semibold text-slate-800">
+                  <td className="px-4 py-3.5 text-[#564a3e]">{row.lastEntryAt ? formatDateTime(row.lastEntryAt) : '—'}</td>
+                  <td className="px-4 py-3.5 text-[#564a3e]">{row.lastExitAt ? formatDateTime(row.lastExitAt) : '—'}</td>
+                  <td className="px-6 py-3.5 text-right font-semibold text-[#2e2720]">
                     {row.totalEntries} / {row.totalExits}
                   </td>
                 </tr>
@@ -220,8 +220,8 @@ export default function AttendancePage() {
 
       {/* Complete Timestamped Entry/Exit Register */}
       <Card className="overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-slate-100 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-sm font-semibold text-blue-950">Complete Entry / Exit History</h2>
+        <div className="flex flex-col gap-3 border-b border-[#efe9df] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="text-sm font-semibold text-[#1f1b16]">Complete Entry / Exit History</h2>
           <div className="no-print flex flex-wrap items-center gap-2">
             <div className="flex gap-1.5">
               {[
@@ -233,10 +233,10 @@ export default function AttendancePage() {
                 <button
                   key={tab.key}
                   onClick={() => setFilterAction(tab.key)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-medium transition cursor-pointer ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-medium transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
                     filterAction === tab.key
-                      ? 'bg-blue-700 text-white shadow-xs'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-blue-50'
+                      ? 'bg-[#234b5a] text-[#fcfaf6] ring-1 ring-inset ring-[#234b5a]/25 shadow-xs'
+                      : 'border border-[#ded0bb] bg-[#fffdf9] text-[#564a3e] hover:bg-[#ebe1d2]/65'
                   }`}
                 >
                   {tab.label}
@@ -245,13 +245,13 @@ export default function AttendancePage() {
             </div>
             {isStaff && (
               <div className="relative">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#938574]" />
                 <input
                   type="text"
                   placeholder="Search student…"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                  className="rounded-lg border border-[#ded0bb] bg-[#fffdf9] py-1.5 pl-8 pr-3 text-xs focus:border-[#234b5a] focus:outline-none focus:ring-2 focus:ring-[#234b5a]/14"
                 />
               </div>
             )}
@@ -259,11 +259,11 @@ export default function AttendancePage() {
         </div>
 
         {filteredLogs.length === 0 ? (
-          <p className="px-6 py-10 text-center text-xs text-slate-400">No attendance logs match this filter.</p>
+          <p className="px-6 py-10 text-center text-xs text-[#938574]">No attendance logs match this filter.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-blue-50/50 text-slate-500">
+              <thead className="bg-[#f5efe6]/80 text-[#706253]">
                 <tr>
                   <th className="px-6 py-3 font-medium">Student</th>
                   <th className="px-4 py-3 font-medium">Action</th>
@@ -273,24 +273,24 @@ export default function AttendancePage() {
                   <th className="px-6 py-3 font-medium">Date & Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#efe9df]">
                 {filteredLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-blue-50/30">
+                  <tr key={log.id} className="hover:bg-[#ebe1d2]/65 transition-colors duration-200">
                     <td className="px-6 py-3.5">
-                      <p className="font-semibold text-slate-900">{log.studentName}</p>
-                      <p className="text-[11px] text-slate-400">{log.rollNumber} · Room {log.roomNumber}</p>
+                      <p className="font-semibold text-[#1f1b16]">{log.studentName}</p>
+                      <p className="text-[11px] text-[#938574]">{log.rollNumber} · Room {log.roomNumber}</p>
                     </td>
                     <td className="px-4 py-3.5">
                       <Badge tone={statusTone(log.action)}>
                         {log.action === 'FLAGGED' ? 'BLOCKED' : log.action}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3.5 text-slate-600">{log.gateName}</td>
-                    <td className="px-4 py-3.5 font-medium text-slate-700">
+                    <td className="px-4 py-3.5 text-[#564a3e]">{log.gateName}</td>
+                    <td className="px-4 py-3.5 font-medium text-[#42382f]">
                       {typeof log.matchScore === 'number' ? `${log.matchScore}%` : '—'}
                     </td>
-                    <td className="px-4 py-3.5 text-slate-600">{log.reason}</td>
-                    <td className="px-6 py-3.5 whitespace-nowrap text-slate-500">{formatDateTime(log.createdAt)}</td>
+                    <td className="px-4 py-3.5 text-[#564a3e]">{log.reason}</td>
+                    <td className="px-6 py-3.5 whitespace-nowrap text-[#706253]">{formatDateTime(log.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>

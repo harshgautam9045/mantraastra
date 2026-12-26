@@ -115,19 +115,19 @@ export default function OutpassPage() {
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-semibold text-slate-900">
+                    <h3 className="text-sm font-semibold text-[#1f1b16]">
                       {o.destination}
                     </h3>
                     <Badge tone={statusTone(o.status)}>{labelize(o.status)}</Badge>
                     <Badge tone="slate">{labelize(o.passType)}</Badge>
                   </div>
-                  <p className="text-xs text-slate-600">{o.reason}</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-[#564a3e]">{o.reason}</p>
+                  <p className="text-[11px] text-[#938574]">
                     {o.studentName} ({o.rollNumber}) · Room {o.roomNumber} · From {formatDateTime(o.leaveFrom)} to{' '}
                     {formatDateTime(o.returnBy)}
                   </p>
                   {o.wardenRemark && (
-                    <p className="mt-1 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-700 border border-slate-100">
+                    <p className="mt-1 rounded-xl bg-[#ebe1d2]/60 px-3 py-2 text-xs text-[#42382f] border border-[#efe9df]">
                       <span className="font-semibold">Warden note:</span> {o.wardenRemark}
                     </p>
                   )}
