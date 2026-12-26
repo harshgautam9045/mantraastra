@@ -168,7 +168,7 @@ export default function MessPage() {
           return (
             <Card
               key={menu.id}
-              className={`p-5 ${isToday ? 'ring-2 ring-[#234b5a]/28 border-[#ded0bb]' : ''}`}
+              interactive className={`p-5 ${isToday ? 'ring-2 ring-[#234b5a]/28 border-[#ded0bb]' : ''}`}
             >
               <div className="flex items-center justify-between border-b border-[#efe9df] pb-3">
                 <div className="flex items-center gap-2">

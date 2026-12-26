@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import { Loader2, X } from 'lucide-react';
+import { TiltCard } from './motion';
 
 export function NivasaLogo({ inverted = false, showTagline = false }: { inverted?: boolean; showTagline?: boolean }) {
   const brandColor = inverted ? '#f5efe6' : '#234b5a';
@@ -88,11 +89,18 @@ export function Card({
   className?: string;
   interactive?: boolean;
 }) {
+  if (interactive) {
+    return (
+      <TiltCard
+        className={`rounded-2xl border border-[#e1d7c8] bg-[#fffdf9] shadow-[0_2px_12px_rgba(67,45,28,0.05)] transition-[border-color,box-shadow] duration-300 hover:border-[#234b5a]/32 hover:shadow-[0_22px_44px_-18px_rgba(35,75,90,0.2),0_6px_14px_-6px_rgba(67,45,28,0.06)] ${className}`}
+      >
+        {children}
+      </TiltCard>
+    );
+  }
   return (
     <div
-      className={`rounded-2xl border border-[#e1d7c8] bg-[#fffdf9] shadow-[0_2px_12px_rgba(67,45,28,0.05)] ${
-        interactive ? 'card-interactive' : 'transition-colors duration-300'
-      } ${className}`}
+      className={`rounded-2xl border border-[#e1d7c8] bg-[#fffdf9] shadow-[0_2px_12px_rgba(67,45,28,0.05)] transition-colors duration-300 ${className}`}
     >
       {children}
     </div>
@@ -208,7 +216,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#1f1b16]/35 p-4 backdrop-blur-sm">
-      <div className={`animate-scale-in w-full ${maxWidth} rounded-2xl border border-[#ded0bb] bg-[#fffdf9] shadow-2xl shadow-[#1f1b16]/18 max-h-[90vh] flex flex-col`}>
+      <div className={`animate-modal-3d w-full ${maxWidth} rounded-2xl border border-[#ded0bb] bg-[#fffdf9] shadow-2xl shadow-[#1f1b16]/18 max-h-[90vh] flex flex-col`}>
         <div className="flex items-start justify-between gap-4 border-b border-[#efe9df] px-6 py-4">
           <div>
             <h3 className="text-base font-semibold text-[#1f1b16]">{title}</h3>
@@ -238,7 +246,7 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="animate-fade-up flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="animate-depth-up flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <h1 className="text-xl font-semibold tracking-tight text-[#1f1b16] sm:text-2xl">{title}</h1>
         {description && <p className="mt-1 text-sm text-[#706253]">{description}</p>}

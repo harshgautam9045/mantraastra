@@ -94,7 +94,7 @@ export function RoomsPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {rooms.map((room) => (
-          <Card key={room.id} className="flex flex-col justify-between p-4">
+          <Card key={room.id} interactive className="flex flex-col justify-between p-4">
             <div>
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f1b16]">

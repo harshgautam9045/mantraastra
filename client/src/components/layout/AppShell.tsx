@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
@@ -24,6 +24,8 @@ import { useAuth } from '../../context/AuthContext';
 import { apiRequest } from '../../lib/api';
 import { ROLE_LABELS, relativeTime } from '../../lib/format';
 import type { NotificationItem, UserRole } from '../../types';
+
+const Ambient3D = lazy(() => import('../ui/Ambient3D'));
 
 interface NavItem {
   label: string;
@@ -121,6 +123,29 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const progressRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        const doc = document.documentElement;
+        const total = Math.max(1, doc.scrollHeight - doc.clientHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / total));
+        if (progressRef.current) {
+          progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+        rafId = 0;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [location.pathname]);
 
   const visibleNav = NAV_ITEMS.filter((item) => user && item.roles.includes(user.role));
 
@@ -226,9 +251,25 @@ export default function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#f5efe6] text-[#1f1b16]">
+    <div className="relative flex min-h-screen bg-[#f5efe6] text-[#1f1b16]">
+      {/* Subtle top scroll progress rail */}
+      <div className="no-print fixed inset-x-0 top-0 z-50 h-[2px] pointer-events-none">
+        <div
+          ref={progressRef}
+          className="h-full origin-left bg-gradient-to-r from-[#234b5a] via-[#c98a35] to-[#e7a855]"
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </div>
+
+      {/* Subtle lazy-loaded 3D ambient atmosphere behind warm beige canvas */}
+      <div className="no-print nivasa-draft-grid pointer-events-none fixed inset-0 z-0 opacity-75">
+        <Suspense fallback={null}>
+          <Ambient3D variant="app" className="h-full w-full" />
+        </Suspense>
+      </div>
+
       {/* Desktop sidebar */}
-      <aside className="no-print hidden w-64 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
+      <aside className="no-print relative z-20 hidden w-64 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
         {sidebarContent}
       </aside>
 
@@ -241,7 +282,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       )}
 
       {/* Main content */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#e1d7c8] bg-[#fffdf9]/85 px-4 backdrop-blur-lg sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -329,7 +370,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main key={location.pathname} className="animate-fade-up mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main key={location.pathname} className="animate-depth-up mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
           {children}
         </main>
       </div>

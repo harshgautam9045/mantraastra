@@ -72,7 +72,7 @@ export default function NoticesPage() {
 
       <div className="grid gap-4">
         {notices.map((n) => (
-          <Card key={n.id} className={`p-6 ${n.pinned ? 'border-[#ded0bb] ring-1 ring-[#ded0bb]' : ''}`}>
+          <Card key={n.id} interactive className={`p-6 ${n.pinned ? 'border-[#ded0bb] ring-1 ring-[#ded0bb]' : ''}`}>
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">

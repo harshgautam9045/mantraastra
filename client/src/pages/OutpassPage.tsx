@@ -111,7 +111,7 @@ export default function OutpassPage() {
       ) : (
         <div className="grid gap-4">
           {outpasses.map((o) => (
-            <Card key={o.id} className="p-5">
+            <Card key={o.id} interactive className="p-5">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">

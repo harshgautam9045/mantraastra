@@ -11,5 +11,5 @@ export const env = {
   razorpayKeyId: process.env.RAZORPAY_KEY_ID || '',
   razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
-  aiModel: process.env.AI_MODEL || 'gemini-2.5-flash',
+  aiModel: process.env.AI_MODEL || 'gemini-3.5-flash-lite',
 };
