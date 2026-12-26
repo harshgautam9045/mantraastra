@@ -145,30 +145,30 @@ export default function FeesPage() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Card interactive className="p-5">
-          <p className="text-xs font-medium text-slate-500">Total Pending / Overdue</p>
-          <p className="mt-2 text-2xl font-semibold text-slate-900">{formatCurrency(totalPending)}</p>
+          <p className="text-xs font-medium text-[#706253]">Total Pending / Overdue</p>
+          <p className="mt-2 text-2xl font-semibold text-[#1f1b16]">{formatCurrency(totalPending)}</p>
         </Card>
         <Card interactive className="p-5">
-          <p className="text-xs font-medium text-slate-500">Total Collected / Paid</p>
-          <p className="mt-2 text-2xl font-semibold text-emerald-700">{formatCurrency(totalPaid)}</p>
+          <p className="text-xs font-medium text-[#706253]">Total Collected / Paid</p>
+          <p className="mt-2 text-2xl font-semibold text-emerald-800">{formatCurrency(totalPaid)}</p>
         </Card>
         <Card interactive className="p-5">
-          <p className="text-xs font-medium text-slate-500">Payment Gateway Mode</p>
+          <p className="text-xs font-medium text-[#706253]">Payment Gateway Mode</p>
           <div className="mt-2 flex items-center gap-2">
             <Badge tone="indigo">{paymentMode === 'RAZORPAY_TEST' ? 'Razorpay Test' : 'Test Checkout'}</Badge>
           </div>
-          <p className="mt-1 text-[11px] text-slate-400">Plug Razorpay keys in server/.env anytime</p>
+          <p className="mt-1 text-[11px] text-[#938574]">Plug Razorpay keys in server/.env anytime</p>
         </Card>
       </div>
 
       {/* Invoices Table */}
       <Card className="overflow-hidden">
-        <div className="border-b border-slate-100 px-6 py-4">
-          <h2 className="text-sm font-semibold text-slate-900">Fee Invoices</h2>
+        <div className="border-b border-[#efe9df] px-6 py-4">
+          <h2 className="text-sm font-semibold text-[#1f1b16]">Fee Invoices</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 text-slate-500">
+            <thead className="bg-[#f5efe6]/90 text-[#706253]">
               <tr>
                 <th className="px-6 py-3 font-medium">Invoice</th>
                 {user?.role !== 'STUDENT' && <th className="px-4 py-3 font-medium">Student</th>}
@@ -179,22 +179,22 @@ export default function FeesPage() {
                 {user?.role === 'STUDENT' && <th className="px-6 py-3 text-right font-medium">Action</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#efe9df]">
               {feeRecords.map((fee) => (
-                <tr key={fee.id} className="hover:bg-slate-50/50">
+                <tr key={fee.id} className="hover:bg-[#ebe1d2]/55 transition-colors duration-200">
                   <td className="px-6 py-4">
-                    <p className="font-semibold text-slate-900">{fee.title}</p>
-                    <p className="text-[11px] text-slate-400">{fee.semester}</p>
+                    <p className="font-semibold text-[#1f1b16]">{fee.title}</p>
+                    <p className="text-[11px] text-[#938574]">{fee.semester}</p>
                   </td>
                   {user?.role !== 'STUDENT' && (
                     <td className="px-4 py-4">
-                      <p className="font-medium text-slate-800">{fee.studentName}</p>
-                      <p className="text-[11px] text-slate-400">{fee.rollNumber} · Room {fee.roomNumber}</p>
+                      <p className="font-medium text-[#2e2720]">{fee.studentName}</p>
+                      <p className="text-[11px] text-[#938574]">{fee.rollNumber} · Room {fee.roomNumber}</p>
                     </td>
                   )}
-                  <td className="px-4 py-4 text-slate-600">{labelize(fee.category)}</td>
-                  <td className="px-4 py-4 text-slate-600">{formatDate(fee.dueDate)}</td>
-                  <td className="px-4 py-4 font-semibold text-slate-900">{formatCurrency(fee.amount)}</td>
+                  <td className="px-4 py-4 text-[#564a3e]">{labelize(fee.category)}</td>
+                  <td className="px-4 py-4 text-[#564a3e]">{formatDate(fee.dueDate)}</td>
+                  <td className="px-4 py-4 font-semibold text-[#1f1b16]">{formatCurrency(fee.amount)}</td>
                   <td className="px-4 py-4">
                     <Badge tone={statusTone(fee.status)}>{labelize(fee.status)}</Badge>
                   </td>
@@ -205,7 +205,7 @@ export default function FeesPage() {
                           <CreditCard className="h-3.5 w-3.5" /> Pay Now
                         </Button>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-800">
                           <CheckCircle2 className="h-3.5 w-3.5" /> Cleared
                         </span>
                       )}
@@ -220,9 +220,9 @@ export default function FeesPage() {
 
       {/* Payment Receipts */}
       <Card className="overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <Receipt className="h-4 w-4 text-blue-600" /> Payment History & Receipts
+        <div className="flex items-center justify-between border-b border-[#efe9df] px-6 py-4">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[#1f1b16]">
+            <Receipt className="h-4 w-4 text-[#234b5a]" /> Payment History & Receipts
           </h2>
           <Button variant="outline" size="sm" className="no-print" onClick={() => window.print()}>
             <Printer className="h-3.5 w-3.5" /> Print
@@ -230,7 +230,7 @@ export default function FeesPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 text-slate-500">
+            <thead className="bg-[#f5efe6]/90 text-[#706253]">
               <tr>
                 <th className="px-6 py-3 font-medium">Receipt #</th>
                 <th className="px-4 py-3 font-medium">Fee Item</th>
@@ -240,17 +240,17 @@ export default function FeesPage() {
                 <th className="px-6 py-3 text-right font-medium">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#efe9df]">
               {payments.map((p) => (
                 <tr key={p.id}>
-                  <td className="px-6 py-3.5 font-mono font-semibold text-blue-700">{p.receiptNumber}</td>
-                  <td className="px-4 py-3.5 text-slate-800">{p.feeTitle}</td>
+                  <td className="px-6 py-3.5 font-mono font-semibold text-[#234b5a]">{p.receiptNumber}</td>
+                  <td className="px-4 py-3.5 text-[#2e2720]">{p.feeTitle}</td>
                   {user?.role !== 'STUDENT' && (
-                    <td className="px-4 py-3.5 text-slate-600">{p.studentName} ({p.rollNumber})</td>
+                    <td className="px-4 py-3.5 text-[#564a3e]">{p.studentName} ({p.rollNumber})</td>
                   )}
-                  <td className="px-4 py-3.5 font-mono text-[11px] text-slate-500">{p.providerPaymentId}</td>
-                  <td className="px-4 py-3.5 text-slate-500">{formatDateTime(p.paidAt)}</td>
-                  <td className="px-6 py-3.5 text-right font-semibold text-slate-900">{formatCurrency(p.amount)}</td>
+                  <td className="px-4 py-3.5 font-mono text-[11px] text-[#706253]">{p.providerPaymentId}</td>
+                  <td className="px-4 py-3.5 text-[#706253]">{formatDateTime(p.paidAt)}</td>
+                  <td className="px-6 py-3.5 text-right font-semibold text-[#1f1b16]">{formatCurrency(p.amount)}</td>
                 </tr>
               ))}
             </tbody>
@@ -267,24 +267,24 @@ export default function FeesPage() {
       >
         {checkoutOrder && (
           <div className="space-y-4">
-            <div className="rounded-xl bg-gradient-to-r from-blue-900 to-blue-700 p-4 text-white shadow-md shadow-blue-900/15">
-              <p className="text-xs text-slate-300">NIVASA Hostel Payments</p>
+            <div className="rounded-xl bg-gradient-to-r from-[#152f39] to-[#234b5a] p-4 text-[#f5efe6] shadow-md shadow-bronze-900/15">
+              <p className="text-xs text-espresso-300">NIVASA Hostel Payments</p>
               <p className="mt-1 text-lg font-semibold">{checkoutOrder.fee.title}</p>
               <p className="mt-2 text-2xl font-bold">{formatCurrency(checkoutOrder.fee.amount)}</p>
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-medium text-slate-700">Select Payment Method</p>
+              <p className="text-xs font-medium text-[#42382f]">Select Payment Method</p>
               <div className="grid grid-cols-3 gap-2">
                 {(['UPI', 'CARD', 'NETBANKING'] as const).map((m) => (
                   <button
                     key={m}
                     type="button"
                     onClick={() => setCheckoutOrder({ ...checkoutOrder, method: m })}
-                    className={`rounded-xl border py-2.5 text-xs font-semibold transition cursor-pointer ${
+                    className={`rounded-xl border py-2.5 text-xs font-semibold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
                       checkoutOrder.method === m
-                        ? 'border-blue-500 bg-blue-50 text-blue-800'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        ? 'border-bronze-500 bg-[#ebe1d2]/60 text-[#234b5a]'
+                        : 'border-[#ded0bb] bg-[#fffdf9] text-[#564a3e] hover:bg-[#ebe1d2]/65'
                     }`}
                   >
                     {m}

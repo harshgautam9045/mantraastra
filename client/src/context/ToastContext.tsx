@@ -35,19 +35,19 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-lg transition-all ${
+            className={`animate-toast-in pointer-events-auto flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-xl shadow-[#1f1b16]/12 transition-all duration-300 ${
               toast.variant === 'success'
-                ? 'border-emerald-200 bg-white text-slate-900'
+                ? 'border-emerald-200 bg-[#fffdf9] text-[#1f1b16]'
                 : toast.variant === 'error'
-                  ? 'border-rose-200 bg-white text-slate-900'
-                  : 'border-blue-200 bg-white text-slate-900'
+                  ? 'border-rose-200 bg-[#fffdf9] text-[#1f1b16]'
+                  : 'border-[#ded0bb] bg-[#fffdf9] text-[#1f1b16]'
             }`}
           >
-            {toast.variant === 'success' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />}
-            {toast.variant === 'error' && <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />}
-            {toast.variant === 'info' && <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />}
+            {toast.variant === 'success' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />}
+            {toast.variant === 'error' && <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-700" />}
+            {toast.variant === 'info' && <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#234b5a]" />}
             <span className="flex-1 leading-snug">{toast.message}</span>
-            <button onClick={() => dismiss(toast.id)} className="text-slate-400 hover:text-slate-600">
+            <button onClick={() => dismiss(toast.id)} className="text-[#938574] transition-colors hover:text-[#1f1b16] cursor-pointer">
               <X className="h-4 w-4" />
             </button>
           </div>

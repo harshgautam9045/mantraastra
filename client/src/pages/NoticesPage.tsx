@@ -72,7 +72,7 @@ export default function NoticesPage() {
 
       <div className="grid gap-4">
         {notices.map((n) => (
-          <Card key={n.id} className={`p-6 ${n.pinned ? 'border-blue-200 ring-1 ring-blue-100' : ''}`}>
+          <Card key={n.id} className={`p-6 ${n.pinned ? 'border-[#ded0bb] ring-1 ring-[#ded0bb]' : ''}`}>
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -83,16 +83,16 @@ export default function NoticesPage() {
                   )}
                   <Badge tone={statusTone(n.category)}>{labelize(n.category)}</Badge>
                 </div>
-                <h3 className="text-base font-semibold text-slate-900">{n.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-600">{n.content}</p>
-                <p className="text-[11px] text-slate-400">
+                <h3 className="text-base font-semibold text-[#1f1b16]">{n.title}</h3>
+                <p className="text-sm leading-relaxed text-[#564a3e]">{n.content}</p>
+                <p className="text-[11px] text-[#938574]">
                   Posted by {n.authorName} · {formatDateTime(n.createdAt)}
                 </p>
               </div>
               {canDelete && (
                 <button
                   onClick={() => removeNotice(n.id)}
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                  className="rounded-lg p-1.5 text-[#938574] hover:bg-rose-50 hover:text-rose-700 cursor-pointer"
                   aria-label="Delete notice"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -130,12 +130,12 @@ export default function NoticesPage() {
             onChange={(e) => setForm({ ...form, content: e.target.value })}
             required
           />
-          <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-[#42382f] cursor-pointer">
             <input
               type="checkbox"
               checked={form.pinned}
               onChange={(e) => setForm({ ...form, pinned: e.target.checked })}
-              className="rounded border-slate-300 text-blue-700"
+              className="rounded border-espresso-300 text-[#234b5a]"
             />
             Pin this notice to the top
           </label>
