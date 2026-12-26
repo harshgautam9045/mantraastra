@@ -144,7 +144,7 @@ export default function ComplaintsPage() {
       ) : (
         <div className="grid gap-4">
           {filtered.map((c) => (
-            <Card key={c.id} className="p-5">
+            <Card key={c.id} interactive className="p-5">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">

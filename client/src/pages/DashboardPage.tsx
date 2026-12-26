@@ -29,6 +29,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Badge, Button, Card, LoadingScreen, statusTone } from '../components/ui';
+import { TiltCard } from '../components/ui/motion';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { ROLE_LABELS, formatCurrency, formatDateTime, labelize, relativeTime } from '../lib/format';
@@ -97,20 +98,20 @@ export default function DashboardPage() {
     return (
       <div className="space-y-6">
         {/* Welcome Banner */}
-        <div className="relative overflow-hidden flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#152f39] via-[#1d414e] to-[#234b5a] px-6 py-6 text-[#f5efe6] shadow-lg shadow-espresso-950/15 sm:flex-row sm:items-center">
-          <div className="animate-ambient-drift pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-bronze-300/15 blur-2xl" />
-          <div className="relative">
-            <p className="text-xs font-medium text-[#e7a855]">
+        <div className="nivasa-draft-grid-light relative overflow-hidden flex flex-col justify-between gap-4 rounded-2xl bg-[#152f39] bg-gradient-to-r from-[#152f39] via-[#1d414e] to-[#234b5a] px-6 py-6 text-[#fcfaf6] shadow-xl shadow-[#152f39]/22 sm:flex-row sm:items-center">
+          <div className="animate-ambient-drift pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#e7a855]/20 blur-2xl" />
+          <div className="relative z-10">
+            <p className="text-xs font-semibold text-[#e7a855]">
               {data.hostel?.name ?? 'Aravali Residence'} · {data.hostel?.blockLabel ?? 'Block A'}
             </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#fcfaf6]">
               Welcome back, {user.fullName.split(' ')[0]}
             </h1>
-            <p className="mt-1 text-sm text-[#f5efe6]/80">
+            <p className="mt-1 text-sm text-[#f5efe6]/90">
               {user.rollNumber} · {user.department ?? 'Resident'} · Curfew {data.hostel?.curfewTime ?? '22:30'}
             </p>
           </div>
-          <div className="relative flex flex-wrap gap-2">
+          <div className="relative z-10 flex flex-wrap gap-2">
             <Link to="/app/face-entry">
               <Button size="sm" className="!bg-[#f5efe6] !bg-none !text-[#1f1b16] hover:!bg-[#ebe1d2] shadow-sm">
                 <ScanFace className="h-4 w-4" /> {data.stats.faceEnrolled ? 'Face ID Active' : 'Setup Face ID'}
@@ -179,20 +180,27 @@ export default function DashboardPage() {
         <div>
           <h2 className="mb-3 text-sm font-semibold text-[#1f1b16]">Quick Actions</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {STUDENT_QUICK_ACTIONS.map((action) => {
+            {STUDENT_QUICK_ACTIONS.map((action, idx) => {
               const Icon = action.icon;
               return (
-                <Link
+                <TiltCard
                   key={action.to}
-                  to={action.to}
-                  className="group card-interactive rounded-2xl border border-[#e1d7c8] bg-[#fffdf9] p-4"
+                  maxRx={5}
+                  maxRy={6}
+                  className="animate-depth-up rounded-2xl border border-[#e1d7c8] bg-[#fffdf9] shadow-[0_2px_12px_rgba(67,45,28,0.05)] transition-[border-color,box-shadow] duration-300 hover:border-[#234b5a]/35 hover:shadow-[0_20px_38px_-16px_rgba(35,75,90,0.2)]"
                 >
-                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-bronze-100 text-[#234b5a] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:bg-[#234b5a] group-hover:text-[#1f1b16]">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <p className="text-xs font-semibold text-[#1f1b16]">{action.label}</p>
-                  <p className="mt-0.5 text-[11px] text-[#706253]">{action.desc}</p>
-                </Link>
+                  <Link
+                    to={action.to}
+                    className="group block p-4"
+                    style={{ animationDelay: `${idx * 45}ms` }}
+                  >
+                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-[#ebe1d2] text-[#234b5a] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:bg-[#234b5a] group-hover:text-[#e7a855]">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <p className="text-xs font-semibold text-[#1f1b16]">{action.label}</p>
+                    <p className="mt-0.5 text-[11px] text-[#706253]">{action.desc}</p>
+                  </Link>
+                </TiltCard>
               );
             })}
           </div>
@@ -376,18 +384,18 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#152f39] via-[#1d414e] to-[#234b5a] px-6 py-6 text-[#f5efe6] shadow-lg shadow-espresso-950/15 sm:flex-row sm:items-center">
-        <div className="animate-ambient-drift pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-bronze-300/15 blur-2xl" />
-        <div className="relative">
-          <p className="text-xs font-medium text-[#e7a855]">
+      <div className="nivasa-draft-grid-light relative overflow-hidden flex flex-col justify-between gap-4 rounded-2xl bg-[#152f39] bg-gradient-to-r from-[#152f39] via-[#1d414e] to-[#234b5a] px-6 py-6 text-[#fcfaf6] shadow-xl shadow-[#152f39]/22 sm:flex-row sm:items-center">
+        <div className="animate-ambient-drift pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#e7a855]/20 blur-2xl" />
+        <div className="relative z-10">
+          <p className="text-xs font-semibold text-[#e7a855]">
             {ROLE_LABELS[user.role]} Console · {data.hostel?.name ?? 'Aravali Residence'}
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Hello, {user.fullName}</h1>
-          <p className="mt-1 text-sm text-[#f5efe6]/80">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#fcfaf6]">Hello, {user.fullName}</h1>
+          <p className="mt-1 text-sm text-[#f5efe6]/90">
             Live operational overview for {data.hostel?.blockLabel ?? 'Block A'}.
           </p>
         </div>
-        <div className="relative flex flex-wrap gap-2">
+        <div className="relative z-10 flex flex-wrap gap-2">
           {user.role === 'SECURITY_GUARD' && (
             <Link to="/app/face-entry">
               <Button size="sm" className="!bg-[#f5efe6] !bg-none !text-[#1f1b16] hover:!bg-[#ebe1d2] shadow-sm">

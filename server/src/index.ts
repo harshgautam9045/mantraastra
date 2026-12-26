@@ -1,6 +1,8 @@
 import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { env } from './config/env.js';
+import { initStore } from './data/store.js';
+import { getSupabaseStatus } from './data/supabase.js';
 import { adminRouter } from './routes/admin.js';
 import { assistantRouter } from './routes/assistant.js';
 import { authRouter } from './routes/auth.js';
@@ -22,9 +24,12 @@ app.use(
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (_req, res) => {
+  const supabase = getSupabaseStatus();
   res.json({
     service: 'NIVASA API',
     status: 'ok',
+    database: supabase.connected && supabase.tableReady ? 'SUPABASE' : 'LOCAL_JSON',
+    supabase,
     timestamp: new Date().toISOString(),
   });
 });
@@ -51,6 +56,11 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ error: 'Something went wrong on the server. Please try again.' });
 });
 
-app.listen(env.port, () => {
-  console.log(`NIVASA API running on http://localhost:${env.port}`);
-});
+async function start() {
+  await initStore();
+  app.listen(env.port, () => {
+    console.log(`NIVASA API running on http://localhost:${env.port}`);
+  });
+}
+
+void start();

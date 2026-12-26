@@ -1,10 +1,13 @@
-import { useState, type FormEvent } from 'react';
+import { Suspense, lazy, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Eye, EyeOff, KeyRound, ShieldCheck } from 'lucide-react';
 import { Badge, Button, Card, Input, Modal, NivasaLogo } from '../components/ui';
+import { TiltCard } from '../components/ui/motion';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { apiRequest } from '../lib/api';
+
+const Ambient3D = lazy(() => import('../components/ui/Ambient3D'));
 
 const DEMO_STUDENTS = [
   { id: '23CS104', name: 'Aarav Sharma', room: 'A-204' },
@@ -109,10 +112,13 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f5efe6] lg:flex-row">
-      {/* Left Warm Espresso & Bronze branding panel */}
-      <div className="relative hidden overflow-hidden flex-col justify-between bg-gradient-to-br from-[#152f39] via-[#1c3d4a] to-[#234b5a] p-12 text-[#f5efe6] lg:flex lg:w-[44%]">
-        <div className="animate-ambient-drift pointer-events-none absolute -right-20 top-12 h-72 w-72 rounded-full bg-bronze-300/20 blur-3xl" />
-        <div className="animate-ambient-drift delay-300 pointer-events-none absolute -left-16 bottom-10 h-64 w-64 rounded-full bg-[#ebe1d2]/60/10 blur-3xl" />
+      {/* Left Deep Teal branding panel with live Three.js 3D Portal Ring */}
+      <div className="nivasa-draft-grid-light relative hidden overflow-hidden flex-col justify-between bg-[#152f39] bg-gradient-to-br from-[#152f39] via-[#1c3d4a] to-[#234b5a] p-12 text-[#f5efe6] lg:flex lg:w-[44%]">
+        <div className="animate-ambient-drift pointer-events-none absolute -right-20 top-12 h-72 w-72 rounded-full bg-[#e7a855]/18 blur-3xl" />
+        <div className="animate-ambient-drift delay-300 pointer-events-none absolute -left-16 bottom-10 h-64 w-64 rounded-full bg-[#f5efe6]/10 blur-3xl" />
+        <Suspense fallback={null}>
+          <Ambient3D variant="portal" className="absolute inset-0 h-full w-full opacity-90" />
+        </Suspense>
 
         <div className="relative">
           <Link to="/">
@@ -146,8 +152,8 @@ export default function LoginPage() {
       </div>
 
       {/* Right login form */}
-      <div className="flex flex-1 flex-col items-center justify-center px-5 py-10 sm:px-8">
-        <div className="animate-fade-up w-full max-w-md">
+      <div className="nivasa-draft-grid relative flex flex-1 flex-col items-center justify-center px-5 py-10 sm:px-8">
+        <div className="animate-depth-up w-full max-w-md">
           <div className="mb-6 flex items-center justify-between">
             <Link
               to="/"
@@ -160,7 +166,11 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <Card className="border-[#ded0bb] p-6 shadow-xl shadow-[#1f1b16]/8 sm:p-8">
+          <TiltCard
+            maxRx={2.2}
+            maxRy={2.5}
+            className="rounded-2xl border border-[#ded0bb] bg-[#fffdf9] p-6 shadow-xl shadow-[#1f1b16]/8 sm:p-8"
+          >
             <h2 className="text-xl font-semibold text-[#1f1b16]">Sign in to NIVASA</h2>
             <p className="mt-1 text-sm text-[#706253]">Enter your roll number or employee ID.</p>
 
@@ -230,7 +240,7 @@ export default function LoginPage() {
                 Sign in
               </Button>
             </form>
-          </Card>
+          </TiltCard>
 
           {/* One-click demo accounts — all 5 separate students + 5 staff roles */}
           <Card className="mt-5 border-[#ded0bb] p-4 space-y-3">

@@ -132,7 +132,7 @@ export default function LostFoundPage() {
               user &&
               (item.reportedBy === user.id || ['WARDEN', 'SUPER_ADMIN', 'SECURITY_GUARD'].includes(user.role));
             return (
-              <Card key={item.id} className="flex flex-col justify-between p-5">
+              <Card key={item.id} interactive className="flex flex-col justify-between p-5">
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <Badge tone={statusTone(item.itemType)}>{item.itemType}</Badge>
