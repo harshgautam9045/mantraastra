@@ -5,7 +5,7 @@ dotenv.config();
 export const env = {
   port: Number(process.env.PORT ?? 4000),
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  clientUrl: process.env.CLIENT_URL ?? 'http://localhost:5173',
+  clientUrl: (process.env.CLIENT_URL ?? 'http://localhost:5173').replace(/\/$/, ''),
   jwtSecret: process.env.JWT_SECRET || 'nivasa-dev-jwt-secret-replace-in-production',
   qrSecret: process.env.QR_SECRET || 'nivasa-dev-qr-hmac-secret-replace-in-production',
   supabaseUrl: process.env.SUPABASE_URL || '',
